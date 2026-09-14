@@ -66,7 +66,7 @@ def image_to_geotiff(asset_id: str, out_path: Path, workers: int = 8) -> Path:
 
     lock = threading.Lock()
     with rasterio.open(tmp, "w", driver="GTiff", width=width, height=height, count=len(bands), dtype="float32",
-                       crs=crs, transform=transform, nodata=NODATA, compress="deflate", tiled=True,
+                       crs=crs, transform=transform, nodata=NODATA, compress="deflate", predictor=3, tiled=True,
                        blockxsize=512, blockysize=512, BIGTIFF="IF_SAFER") as dst:
         for i, name in enumerate(bands, start=1):
             dst.set_band_description(i, name)
