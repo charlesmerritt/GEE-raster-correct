@@ -1,0 +1,1017 @@
+{
+  "description": "Landsat 5 TM Collection 2 Tier 1\n  calibrated top-of-atmosphere (TOA) reflectance.\n  Calibration coefficients are extracted from the image metadata.\n  See [Chander et al. (2009)](https://www.sciencedirect.com/science/article/pii/S0034425709000169)\n  for details on the TOA computation.\n",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1984-04-19T13:56:39Z",
+          "2011-11-08T14:18:44Z"
+        ]
+      ]
+    }
+  },
+  "gee:categories": [
+    "satellite-imagery"
+  ],
+  "gee:interval": {
+    "interval": 16,
+    "type": "revisit_interval",
+    "unit": "day"
+  },
+  "gee:terms_of_use": "Landsat datasets are federally created data\nand therefore reside in the public domain and may be used, transferred, or reproduced without copyright restriction.\n\nAcknowledgement or credit of the USGS as data source should be provided\nby including a line of text citation such as the example shown below.\n\n(Product, Image, Photograph, or Dataset Name) courtesy of\nthe U.S. Geological Survey\n\nExample: Landsat-7 image courtesy of the U.S. Geological Survey\n\nSee the\n[USGS Visual Identity System Guidance](https://www.usgs.gov/information-policies-and-instructions/usgs-visual-identity-system)\nfor further details on proper citation and acknowledgement of USGS products.\n",
+  "gee:type": "image_collection",
+  "id": "LANDSAT/LT05/C02/T1_TOA",
+  "keywords": [
+    "global",
+    "landsat",
+    "satellite-imagery",
+    "toa",
+    "usgs"
+  ],
+  "license": "PDDL-1.0",
+  "links": [
+    {
+      "href": "https://storage.googleapis.com/earthengine-stac/catalog/LANDSAT/LANDSAT_LT05_C02_T1_TOA.json",
+      "rel": "self",
+      "type": "application/json"
+    },
+    {
+      "href": "https://storage.googleapis.com/earthengine-stac/catalog/LANDSAT/catalog.json",
+      "rel": "parent",
+      "type": "application/json"
+    },
+    {
+      "href": "https://storage.googleapis.com/earthengine-stac/catalog/catalog.json",
+      "rel": "root",
+      "type": "application/json"
+    },
+    {
+      "code": "JavaScript",
+      "href": "https://code.earthengine.google.com/?scriptPath=Examples:Datasets/LANDSAT/LANDSAT_LT05_C02_T1_TOA",
+      "rel": "related",
+      "title": "Run the example for LANDSAT/LT05/C02/T1_TOA in the Earth Engine Code Editor",
+      "type": "text/html"
+    },
+    {
+      "href": "https://developers.google.com/earth-engine/datasets/images/LANDSAT/LANDSAT_LT05_C02_T1_TOA_sample.png",
+      "rel": "preview",
+      "type": "image/png"
+    },
+    {
+      "href": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_TOA#terms-of-use",
+      "rel": "license",
+      "type": "text/html"
+    }
+  ],
+  "providers": [
+    {
+      "name": "USGS/Google",
+      "roles": [
+        "licensor",
+        "producer"
+      ],
+      "url": "https://landsat.usgs.gov/"
+    },
+    {
+      "name": "Google Earth Engine",
+      "roles": [
+        "host"
+      ],
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_TOA"
+    }
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.0.0/schema.json"
+  ],
+  "stac_version": "1.0.0",
+  "summaries": {
+    "eo:bands": [
+      {
+        "center_wavelength": 0.485,
+        "description": "Blue",
+        "gee:wavelength": "0.45 - 0.52 &mu;m",
+        "gsd": 30,
+        "name": "B1"
+      },
+      {
+        "center_wavelength": 0.56,
+        "description": "Green",
+        "gee:wavelength": "0.52 - 0.60 &mu;m",
+        "gsd": 30,
+        "name": "B2"
+      },
+      {
+        "center_wavelength": 0.66,
+        "description": "Red",
+        "gee:wavelength": "0.63 - 0.69 &mu;m",
+        "gsd": 30,
+        "name": "B3"
+      },
+      {
+        "center_wavelength": 0.835,
+        "description": "Near infrared",
+        "gee:wavelength": "0.76 - 0.90 &mu;m",
+        "gsd": 30,
+        "name": "B4"
+      },
+      {
+        "center_wavelength": 1.65,
+        "description": "Shortwave infrared 1",
+        "gee:wavelength": "1.55 - 1.75 &mu;m",
+        "gsd": 30,
+        "name": "B5"
+      },
+      {
+        "center_wavelength": 11.45,
+        "description": "Thermal Infrared 1. Resampled from 60m to 30m.",
+        "gee:wavelength": "10.40 - 12.50 &mu;m",
+        "gsd": 30,
+        "name": "B6"
+      },
+      {
+        "center_wavelength": 2.215,
+        "description": "Shortwave infrared 2",
+        "gee:wavelength": "2.08 - 2.35 &mu;m",
+        "gsd": 30,
+        "name": "B7"
+      },
+      {
+        "description": "Landsat Collection 2 TM/ETM QA Bitmask\n",
+        "gee:bitmask": {
+          "bitmask_parts": [
+            {
+              "bit_count": 1,
+              "description": "Fill",
+              "first_bit": 0,
+              "values": [
+                {
+                  "description": "Image data",
+                  "value": 0
+                },
+                {
+                  "description": "Fill data",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "bit_count": 1,
+              "description": "Dilated Cloud",
+              "first_bit": 1,
+              "values": [
+                {
+                  "description": "Cloud is not dilated or no cloud",
+                  "value": 0
+                },
+                {
+                  "description": "Cloud dilation",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "bit_count": 1,
+              "description": "Unused",
+              "first_bit": 2
+            },
+            {
+              "bit_count": 1,
+              "description": "Cloud",
+              "first_bit": 3,
+              "values": [
+                {
+                  "description": "Cloud confidence is not high",
+                  "value": 0
+                },
+                {
+                  "description": "High confidence cloud",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "bit_count": 1,
+              "description": "Cloud Shadow",
+              "first_bit": 4,
+              "values": [
+                {
+                  "description": "Cloud Shadow Confidence is not high",
+                  "value": 0
+                },
+                {
+                  "description": "High confidence cloud shadow",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "bit_count": 1,
+              "description": "Snow",
+              "first_bit": 5,
+              "values": [
+                {
+                  "description": "Snow/Ice Confidence is not high",
+                  "value": 0
+                },
+                {
+                  "description": "High confidence snow cover",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "bit_count": 1,
+              "description": "Clear",
+              "first_bit": 6,
+              "values": [
+                {
+                  "description": "Cloud or Dilated Cloud bits are set",
+                  "value": 0
+                },
+                {
+                  "description": "Cloud and Dilated Cloud bits are not set",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "bit_count": 1,
+              "description": "Water",
+              "first_bit": 7,
+              "values": [
+                {
+                  "description": "Land or cloud",
+                  "value": 0
+                },
+                {
+                  "description": "Water",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "bit_count": 2,
+              "description": "Cloud Confidence",
+              "first_bit": 8,
+              "values": [
+                {
+                  "description": "No confidence level set",
+                  "value": 0
+                },
+                {
+                  "description": "Low confidence",
+                  "value": 1
+                },
+                {
+                  "description": "Medium confidence",
+                  "value": 2
+                },
+                {
+                  "description": "High confidence",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "bit_count": 2,
+              "description": "Cloud Shadow Confidence",
+              "first_bit": 10,
+              "values": [
+                {
+                  "description": "No confidence level set",
+                  "value": 0
+                },
+                {
+                  "description": "Low confidence",
+                  "value": 1
+                },
+                {
+                  "description": "Reserved",
+                  "value": 2
+                },
+                {
+                  "description": "High confidence",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "bit_count": 2,
+              "description": "Snow / Ice Confidence",
+              "first_bit": 12,
+              "values": [
+                {
+                  "description": "No confidence level set",
+                  "value": 0
+                },
+                {
+                  "description": "Low confidence",
+                  "value": 1
+                },
+                {
+                  "description": "Reserved",
+                  "value": 2
+                },
+                {
+                  "description": "High confidence",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "bit_count": 2,
+              "description": "Unused",
+              "first_bit": 14
+            }
+          ],
+          "total_bit_count": 16
+        },
+        "gsd": 30,
+        "name": "QA_PIXEL"
+      },
+      {
+        "description": "Radiometric saturation QA",
+        "gee:bitmask": {
+          "bitmask_parts": [
+            {
+              "bit_count": 1,
+              "description": "Band 1 data saturated",
+              "first_bit": 0
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 2 data saturated",
+              "first_bit": 1
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 3 data saturated",
+              "first_bit": 2
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 4 data saturated",
+              "first_bit": 3
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 5 data saturated",
+              "first_bit": 4
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 6L data saturated",
+              "first_bit": 5
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 7 data saturated",
+              "first_bit": 6
+            },
+            {
+              "bit_count": 1,
+              "description": "Unused",
+              "first_bit": 7
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 6H data saturated",
+              "first_bit": 8
+            },
+            {
+              "bit_count": 1,
+              "description": "Dropped pixel",
+              "first_bit": 9,
+              "values": [
+                {
+                  "description": "Pixel present",
+                  "value": 0
+                },
+                {
+                  "description": "Detector does not have a value",
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "total_bit_count": 10
+        },
+        "gsd": 30,
+        "name": "QA_RADSAT"
+      },
+      {
+        "description": "Solar Azimuth Angle",
+        "gsd": 30,
+        "name": "SAA"
+      },
+      {
+        "description": "Solar Zenith Angle",
+        "gsd": 30,
+        "name": "SZA"
+      },
+      {
+        "description": "View Azimuth Angle",
+        "gsd": 30,
+        "name": "VAA"
+      },
+      {
+        "description": "View Zenith Angle",
+        "gsd": 30,
+        "name": "VZA"
+      }
+    ],
+    "gee:schema": [
+      {
+        "description": "Percentage cloud cover (0-100), -1 = not calculated.",
+        "name": "CLOUD_COVER",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Percentage cloud cover over land (0-100), -1 = not calculated.",
+        "name": "CLOUD_COVER_LAND",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Tier of scene. (T1 or T2)",
+        "name": "COLLECTION_CATEGORY",
+        "type": "STRING"
+      },
+      {
+        "description": "Number of collection.",
+        "name": "COLLECTION_NUMBER",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Internal calibration bias method for band 1.",
+        "name": "CORRECTION_BIAS_BAND_1",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration bias method for band 2.",
+        "name": "CORRECTION_BIAS_BAND_2",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration bias method for band 3.",
+        "name": "CORRECTION_BIAS_BAND_3",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration bias method for band 4.",
+        "name": "CORRECTION_BIAS_BAND_4",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration bias method for band 5.",
+        "name": "CORRECTION_BIAS_BAND_5",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration bias method for band 6.",
+        "name": "CORRECTION_BIAS_BAND_6",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration bias method for band 7.",
+        "name": "CORRECTION_BIAS_BAND_7",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration gain method for band 1.",
+        "name": "CORRECTION_GAIN_BAND_1",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration gain method for band 2.",
+        "name": "CORRECTION_GAIN_BAND_2",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration gain method for band 3.",
+        "name": "CORRECTION_GAIN_BAND_3",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration gain method for band 4.",
+        "name": "CORRECTION_GAIN_BAND_4",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration gain method for band 5.",
+        "name": "CORRECTION_GAIN_BAND_5",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration gain method for band 6.",
+        "name": "CORRECTION_GAIN_BAND_6",
+        "type": "STRING"
+      },
+      {
+        "description": "Internal calibration gain method for band 7.",
+        "name": "CORRECTION_GAIN_BAND_7",
+        "type": "STRING"
+      },
+      {
+        "description": "Indicates the source of the DEM used in the correction process. Possible values: \"GLS2000\", \"RAMP\", \"GTOPO30\".",
+        "name": "DATA_SOURCE_ELEVATION",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Data type identifier string used to create the L0RP product.",
+        "name": "DATA_TYPE_L0RP",
+        "type": "STRING"
+      },
+      {
+        "description": "Image acquisition date. \"YYYY-MM-DD\"",
+        "name": "DATE_ACQUIRED",
+        "type": "STRING"
+      },
+      {
+        "description": "Product generation epoch.",
+        "name": "DATE_PRODUCT_GENERATED",
+        "type": "INT"
+      },
+      {
+        "description": "Datum used in image creation.",
+        "name": "DATUM",
+        "type": "STRING"
+      },
+      {
+        "description": "Earth sun distance in astronomical units (AU).",
+        "name": "EARTH_SUN_DISTANCE",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Ellipsoid used in image creation.",
+        "name": "ELLIPSOID",
+        "type": "STRING"
+      },
+      {
+        "description": "Ephemeris data type used to perform geometric correction. (Definitive or Predictive)",
+        "name": "EPHEMERIS_TYPE",
+        "type": "STRING"
+      },
+      {
+        "description": "Combined Root Mean Square Error (RMSE) of the geometric residuals\n(meters) in both across-track and along-track directions\nmeasured on the GCPs used in geometric precision correction.\nNot present in L1G products.\n",
+        "name": "GEOMETRIC_RMSE_MODEL",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "RMSE of the X direction geometric residuals (in meters) measured\non the GCPs used in geometric precision correction. Not present in\nL1G products.\n",
+        "name": "GEOMETRIC_RMSE_MODEL_X",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "RMSE of the Y direction geometric residuals (in meters) measured\non the GCPs used in geometric precision correction. Not present in\nL1G products.\n",
+        "name": "GEOMETRIC_RMSE_MODEL_Y",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "RMSE of the geometric residuals (pixels) in both line and sample\ndirections measured on the terrain-corrected product independently\nusing GLS2000.\n",
+        "name": "GEOMETRIC_RMSE_VERIFY",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "RMSE of the geometric residuals (pixels) of the lower-left quadrant\nmeasured on the terrain-corrected product independently using GLS2000.\n",
+        "name": "GEOMETRIC_RMSE_VERIFY_QUAD_LL",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "RMSE of the geometric residuals (pixels) of the lower-right quadrant\nmeasured on the terrain-corrected product independently using GLS2000.\n",
+        "name": "GEOMETRIC_RMSE_VERIFY_QUAD_LR",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "RMSE of the geometric residuals (pixels) of the upper-left quadrant\nmeasured on the terrain-corrected product independently using GLS2000.\n",
+        "name": "GEOMETRIC_RMSE_VERIFY_QUAD_UL",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "RMSE of the geometric residuals (pixels) of the upper-right quadrant\nmeasured on the terrain-corrected product independently using GLS2000.\n",
+        "name": "GEOMETRIC_RMSE_VERIFY_QUAD_UR",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Grid cell size used in creating the image for the reflective band.",
+        "name": "GRID_CELL_SIZE_REFLECTIVE",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Grid cell size used in creating the image for the thermal band.",
+        "name": "GRID_CELL_SIZE_THERMAL",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "The number of ground control points used. Not used in L1GT products.\nValues: 0 - 999 (0 is used for L1T products that have used\nMulti-scene refinement).\n",
+        "name": "GROUND_CONTROL_POINTS_MODEL",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "The number of ground control points used in the verification of\nthe terrain corrected product. Values: -1 to 1615 (-1 = not available)\n",
+        "name": "GROUND_CONTROL_POINTS_VERIFY",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "The number of ground control points used in the verification of\nthe terrain corrected product. Values: -1 to 1615 (-1 = not available)\n",
+        "name": "GROUND_CONTROL_POINTS_VERSION",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Image quality, 0 = worst, 9 = best, -1 = quality not calculated",
+        "name": "IMAGE_QUALITY",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Calibration K1 constant for Band 6 radiance to temperature conversion.",
+        "name": "K1_CONSTANT_BAND_6",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Calibration K2 constant for Band 6 radiance to temperature conversion.",
+        "name": "K2_CONSTANT_BAND_6",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "The naming convention of each Landsat Collection 1 Level-1 image based\non acquisition parameters and processing parameters.\n\nFormat: LXSS_LLLL_PPPRRR_YYYYMMDD_yyyymmdd_CC_TX\n\n*  L = Landsat\n*  X = Sensor (O = Operational Land Imager,\nT = Thermal Infrared Sensor, C = Combined OLI/TIRS)\n*  SS = Satellite (08 = Landsat 8)\n*  LLLL = Processing Correction Level (L1TP = precision and terrain,\nL1GT = systematic terrain, L1GS = systematic)\n*  PPP = WRS Path\n*  RRR = WRS Row\n*  YYYYMMDD = Acquisition Date expressed in Year, Month, Day\n*  yyyymmdd = Processing Date expressed in Year, Month, Day\n*  CC = Collection Number (01)\n*  TX = Collection Category (RT = Real Time, T1 = Tier 1, T2 = Tier 2)\n",
+        "name": "LANDSAT_PRODUCT_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "The Pre-Collection naming convention of each image is based on acquisition\nparameters. This was the naming convention used prior to Collection 1.\n\nFormat: LXSPPPRRRYYYYDDDGSIVV\n\n*  L = Landsat\n*  X = Sensor (O = Operational Land Imager, T = Thermal Infrared Sensor, C = Combined OLI/TIRS)\n*  S = Satellite (08 = Landsat 8)\n*  PPP = WRS Path\n*  RRR = WRS Row\n*  YYYY = Year of Acquisition\n*  DDD = Julian Day of Acquisition\n*  GSI = Ground Station Identifier\n*  VV = Version\n",
+        "name": "LANDSAT_SCENE_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "Projection used to represent the 3-dimensional surface of the earth for the Level-1 product.",
+        "name": "MAP_PROJECTION",
+        "type": "STRING"
+      },
+      {
+        "description": "L0RA map projection selectively applied to HDTs based on geographic location. Used for processed archive data.\n",
+        "name": "MAP_PROJECTION_L0RA",
+        "type": "STRING"
+      },
+      {
+        "description": "Orientation used in creating the image. Values: NOMINAL = Nominal Path, NORTH_UP = North Up, TRUE_NORTH = True North, USER = User\n",
+        "name": "ORIENTATION",
+        "type": "STRING"
+      },
+      {
+        "description": "One of L1GS, L1GT, or L1TP.",
+        "name": "PROCESSING_LEVEL",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Name and version of the processing software used to generate the L1 product.",
+        "name": "PROCESSING_SOFTWARE_VERSION",
+        "type": "STRING"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated DN\nto radiance for Band 1.",
+        "name": "RADIANCE_ADD_BAND_1",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated DN\nto radiance for Band 2.",
+        "name": "RADIANCE_ADD_BAND_2",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated DN\nto radiance for Band 3.",
+        "name": "RADIANCE_ADD_BAND_3",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated DN\nto radiance for Band 4.",
+        "name": "RADIANCE_ADD_BAND_4",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated DN\nto radiance for Band 5.",
+        "name": "RADIANCE_ADD_BAND_5",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated DN\nto radiance for Band 6.",
+        "name": "RADIANCE_ADD_BAND_6",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated DN\nto radiance for Band 7.",
+        "name": "RADIANCE_ADD_BAND_7",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative rescaling factor used to convert\ncalibrated Band 1 DN to radiance.",
+        "name": "RADIANCE_MULT_BAND_1",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative rescaling factor used to convert\ncalibrated Band 2 DN to radiance.",
+        "name": "RADIANCE_MULT_BAND_2",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative rescaling factor used to convert\n calibrated Band 3 DN to radiance.",
+        "name": "RADIANCE_MULT_BAND_3",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative rescaling factor used to convert\ncalibrated Band 4 DN to radiance.",
+        "name": "RADIANCE_MULT_BAND_4",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative rescaling factor used to convert\ncalibrated Band 5 DN to radiance.",
+        "name": "RADIANCE_MULT_BAND_5",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative rescaling factor used to convert\ncalibrated Band 6 DN to radiance.",
+        "name": "RADIANCE_MULT_BAND_6",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative rescaling factor used to convert\ncalibrated Band 7 DN to radiance.",
+        "name": "RADIANCE_MULT_BAND_7",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated\nBand 1 DN to reflectance.",
+        "name": "REFLECTANCE_ADD_BAND_1",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated\nBand 2 DN to reflectance.",
+        "name": "REFLECTANCE_ADD_BAND_2",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated\nBand 3 DN to reflectance.",
+        "name": "REFLECTANCE_ADD_BAND_3",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated\nBand 4 DN to reflectance.",
+        "name": "REFLECTANCE_ADD_BAND_4",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated\nBand 5 DN to reflectance.",
+        "name": "REFLECTANCE_ADD_BAND_5",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Additive rescaling factor used to convert calibrated\nBand 7 DN to reflectance.",
+        "name": "REFLECTANCE_ADD_BAND_7",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative factor used to convert calibrated\nBand 1 DN to reflectance.",
+        "name": "REFLECTANCE_MULT_BAND_1",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative factor used to convert calibrated\nBand 2 DN to reflectance.",
+        "name": "REFLECTANCE_MULT_BAND_2",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative factor used to convert calibrated\nBand 3 DN to reflectance.",
+        "name": "REFLECTANCE_MULT_BAND_3",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative factor used to convert calibrated\nBand 4 DN to reflectance.",
+        "name": "REFLECTANCE_MULT_BAND_4",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative factor used to convert calibrated\nBand 5 DN to reflectance.",
+        "name": "REFLECTANCE_MULT_BAND_5",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Multiplicative factor used to convert calibrated\nBand 7 DN to reflectance.",
+        "name": "REFLECTANCE_MULT_BAND_7",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Number of product lines for the reflective bands.",
+        "name": "REFLECTIVE_LINES",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Number of product samples for the reflective bands.",
+        "name": "REFLECTIVE_SAMPLES",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Request id, nnnyymmdd0000_0000\n\n*  nnn = node number\n*  yy = year\n*  mm = month\n*  dd = day",
+        "name": "REQUEST_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "Resampling option used in creating the image.",
+        "name": "RESAMPLING_OPTION",
+        "type": "STRING"
+      },
+      {
+        "description": "Flag indicating saturated pixels for band 1 ('Y'/'N')",
+        "name": "SATURATION_BAND_1",
+        "type": "STRING"
+      },
+      {
+        "description": "Flag indicating saturated pixels for band 2 ('Y'/'N')",
+        "name": "SATURATION_BAND_2",
+        "type": "STRING"
+      },
+      {
+        "description": "Flag indicating saturated pixels for band 3 ('Y'/'N')",
+        "name": "SATURATION_BAND_3",
+        "type": "STRING"
+      },
+      {
+        "description": "Flag indicating saturated pixels for band 4 ('Y'/'N')",
+        "name": "SATURATION_BAND_4",
+        "type": "STRING"
+      },
+      {
+        "description": "Flag indicating saturated pixels for band 5 ('Y'/'N')",
+        "name": "SATURATION_BAND_5",
+        "type": "STRING"
+      },
+      {
+        "description": "Flag indicating saturated pixels for band 6 ('Y'/'N')",
+        "name": "SATURATION_BAND_6",
+        "type": "STRING"
+      },
+      {
+        "description": "Flag indicating saturated pixels for band 7 ('Y'/'N')",
+        "name": "SATURATION_BAND_7",
+        "type": "STRING"
+      },
+      {
+        "description": "Scene center time of acquired image. HH:MM:SS.SSSSSSSZ\n\n*  HH = Hour (00-23)\n*  MM = Minutes\n*  SS.SSSSSSS = Fractional seconds\n*  Z = \"Zulu\" time (same as GMT)\n",
+        "name": "SCENE_CENTER_TIME",
+        "type": "STRING"
+      },
+      {
+        "description": "Indicates if shutter intrusion is found within scene.",
+        "name": "SENSOR_ANOMALIES",
+        "type": "STRING"
+      },
+      {
+        "description": "Sensor used to capture data.",
+        "name": "SENSOR_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "Operational mode. Scan Angle Monitor (SAM) or BUMPER.",
+        "name": "SENSOR_MODE",
+        "type": "STRING"
+      },
+      {
+        "description": "Indicates the Scan Line Corrector (SLC) was ON.",
+        "name": "SENSOR_MODE_SLC",
+        "type": "STRING"
+      },
+      {
+        "description": "Spacecraft identification.",
+        "name": "SPACECRAFT_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "Ground Station/Organisation that received the data.",
+        "name": "STATION_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "Sun azimuth angle in degrees for the image center location at the image center acquisition time.",
+        "name": "SUN_AZIMUTH",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Sun elevation angle in degrees for the image center location at the image center acquisition time.",
+        "name": "SUN_ELEVATION",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Product lines for the thermal bands.",
+        "name": "THERMAL_LINES",
+        "type": "STRING"
+      },
+      {
+        "description": "Product samples for the thermal bands.",
+        "name": "THERMAL_SAMPLES",
+        "type": "STRING"
+      },
+      {
+        "description": "UTM zone number used in product map projection.",
+        "name": "UTM_ZONE",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "The WRS orbital path number (001 - 251).",
+        "name": "WRS_PATH",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Landsat satellite WRS row (001-248).",
+        "name": "WRS_ROW",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "World Reference System (WRS) type used for the collection of this scene.",
+        "name": "WRS_TYPE",
+        "type": "STRING"
+      }
+    ],
+    "gee:visualizations": [
+      {
+        "display_name": "True Color (321)",
+        "image_visualization": {
+          "band_vis": {
+            "bands": [
+              "B3",
+              "B2",
+              "B1"
+            ],
+            "gain": [
+              600
+            ],
+            "gamma": [
+              1.2
+            ]
+          }
+        },
+        "lookat": {
+          "lat": 46.529,
+          "lon": 6.746,
+          "zoom": 6
+        }
+      },
+      {
+        "display_name": "Near Infrared (432)",
+        "image_visualization": {
+          "band_vis": {
+            "bands": [
+              "B4",
+              "B3",
+              "B2"
+            ],
+            "gain": [
+              500
+            ],
+            "gamma": [
+              1.2
+            ]
+          }
+        },
+        "lookat": {
+          "lat": 46.529,
+          "lon": 6.746,
+          "zoom": 6
+        }
+      },
+      {
+        "display_name": "Shortwave Infrared (742)",
+        "image_visualization": {
+          "band_vis": {
+            "bands": [
+              "B7",
+              "B4",
+              "B2"
+            ],
+            "gain": [
+              500
+            ],
+            "gamma": [
+              1.2
+            ]
+          }
+        },
+        "lookat": {
+          "lat": 46.529,
+          "lon": 6.746,
+          "zoom": 6
+        }
+      }
+    ]
+  },
+  "title": "USGS Landsat 5 TM Collection 2 Tier 1 TOA Reflectance",
+  "type": "Collection",
+  "version": "C02",
+  "gee:status": "ready"
+}

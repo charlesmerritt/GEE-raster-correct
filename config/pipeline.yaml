@@ -1,0 +1,117 @@
+# Parameters for the Python port of CustomExport and DisturbanceDetectionAlgorithm (repo root).
+#
+# Every value is the original script's unless a comment names a decision in
+# docs/DECISIONS.md. Dates are passed to Earth Engine verbatim (including the original
+# non-padded "2012-5-31"), because ee.Date parses them server-side exactly as the Code
+# Editor did.
+
+ee_project: "perseus-gee"
+
+# Collection 1 -> Collection 2 dataset IDs (D-C2-1). SR is Level-2; TOA keeps its name.
+collections:
+  L5: {sr: "LANDSAT/LT05/C02/T1_L2", toa: "LANDSAT/LT05/C02/T1_TOA", family: tm}
+  L7: {sr: "LANDSAT/LE07/C02/T1_L2", toa: "LANDSAT/LE07/C02/T1_TOA", family: tm}
+  L8: {sr: "LANDSAT/LC08/C02/T1_L2", toa: "LANDSAT/LC08/C02/T1_TOA", family: oli}
+
+# Tasseled cap coefficients, verbatim from the scripts (rows: brightness, greenness,
+# wetness, fourth, fifth, sixth). TM/ETM+ applied to TOA B1,B2,B3,B4,B5,B7; OLI to B2..B7.
+tasseled_cap:
+  tm:
+    toa_bands: [B1, B2, B3, B4, B5, B7]
+    coefficients:
+      - [0.3037, 0.2793, 0.4743, 0.5585, 0.5082, 0.1863]
+      - [-0.2848, -0.2435, -0.5436, 0.7243, 0.0840, -0.1800]
+      - [0.1509, 0.1973, 0.3279, 0.3406, -0.7112, -0.4572]
+      - [-0.8242, 0.0849, 0.4392, -0.0580, 0.2012, -0.2768]
+      - [-0.3280, 0.0549, 0.1075, 0.1855, -0.4357, 0.8085]
+      - [0.1084, -0.9022, 0.4120, 0.0573, -0.0251, 0.0238]
+  oli:
+    toa_bands: [B2, B3, B4, B5, B6, B7]
+    coefficients:
+      - [0.3029, 0.2786, 0.4733, 0.5599, 0.5080, 0.1872]
+      - [-0.2941, -0.2430, -0.5424, 0.7276, 0.0713, -0.1608]
+      - [0.1511, 0.1973, 0.3283, 0.3407, -0.7117, -0.4559]
+      - [-0.8239, 0.0849, 0.4396, -0.0580, 0.2013, -0.2773]
+      - [-0.3294, 0.0557, 0.1056, 0.1855, -0.4349, 0.8085]
+      - [0.1079, -0.9023, 0.4119, 0.0575, -0.0259, 0.0252]
+
+# Band roles in C1 naming; C2 SR bands are renamed back to these (D-SR-2).
+band_roles:
+  tm:  {R: B3, NIR: B4, SWIR1: B5, SWIR2: B7}
+  oli: {R: B4, NIR: B5, SWIR1: B6, SWIR2: B7}
+
+wdrvi: {alpha: 0.1, formula: "(alpha*NIR-R)/(alpha*NIR+R)"}
+
+# ─────────────────────────────────────────────────────────────────────────────────────
+# Pipeline 1 — CustomExport + HarmonicData.js
+# ─────────────────────────────────────────────────────────────────────────────────────
+harmonic:
+  path: 17
+  row: 39
+  # feature: key -> [tasseled cap band, output prefix]
+  features:
+    w: [wetness, tcw]
+    b: [brightness, tcb]
+    g: [greenness, tcg]
+  periods:
+    long:  ["1984-01-01", "2016-12-31"]
+    short: ["2014-01-01", "2016-12-31"]
+  combo: [w, short]
+  independents: [constant, t, cos, sin]
+  sensors:
+    L5: {start: "1984-05-01", end: "2012-5-31", cloud_cover_lt: 50}
+    L7: {start: "2011-01-01", end: "2019-4-30", cloud_cover_lt: 50}
+  export: {scale: 30, file_format: GeoTIFF}
+
+# ─────────────────────────────────────────────────────────────────────────────────────
+# Pipeline 2 — DisturbanceDetectionAlgorithm (+ reconstructed DiDe2.js)
+# ─────────────────────────────────────────────────────────────────────────────────────
+disturbance:
+  path: 17
+  row: 38
+  start: "2004-01-01"      # original alternatives: 1984/1994/2004
+  end: "2018-12-31"        # original alternatives: 2000/2010/2018
+  avg_range: 3             # years, backward and forward windows
+  mif_par: 4               # MeanIFZForward > mif_par
+  tol_par: 3               # tolLimit = BMA + tol_par * SD (D-MA-3)
+  mib_lt: 3                # MeanIFZBackward < 3 (hardcoded in original)
+  magnitude_gt: 3          # magnitude > 3 (hardcoded in original)
+  ifz_lt: 30               # MergeIFZ.updateMask(IFZ < 30)
+  ifz2_offset: 3           # MergeIFZm25 = IFZ - 3, masked < 0 — passed to movavg in the original, role unknown; not used (D-MA-5)
+  dist_filter: ["1984-06-01", "2019-12-31"]
+  sensors:
+    L5: {start: "1984-05-01", end: "2012-5-31", cloud_cover_lt: 99,
+         sample_start: "2011-04-01", sample_end: "2011-08-31", sample_cloud_cover_lt: 1}
+    L7: {start: "2011-01-01", end: "2019-4-30", cloud_cover_lt: 99,
+         sample_start: "2011-04-01", sample_end: "2011-08-31", sample_cloud_cover_lt: 1}
+    L8: {start: "2013-05-01", end: "2018-08-31", cloud_cover_lt: 0.5,
+         sample_start: "2014-04-01", sample_end: "2014-08-31", sample_cloud_cover_lt: 1}
+  ifz:
+    formula: "((R**2+SWIR1**2+SWIR2**2)/3)**0.5"
+    stats_mode: reference   # reference | per_image  (D-IFZ-2)
+    reference_pick: least_cloudy   # D-IFZ-3
+  export: {scale: 30}
+
+# ─────────────────────────────────────────────────────────────────────────────────────
+# Forest sample points (replaces users/sobata5632/DisturbanceMap/idf57, idf8) — D-FS-*
+# ─────────────────────────────────────────────────────────────────────────────────────
+forest_samples:
+  n: 1000
+  seed: 20180101
+  # USFS/GTAC/TreeMap/v2016 is deprecated in favor of this collection; its TreeMap2016
+  # image has the same bands (verified 2026-09-14). Loaded as an Image to keep its grid.
+  treemap_asset: "projects/gtac-data-publish/assets/TreeMap/Product_Version/2026-1/TreeMap2016"
+  treemap_band: "FORTYPCD"                   # any mapped value = forest ...
+  exclude_fortypcd: [999]                    # ... except FIA "Nonstocked" (D-FS-1)
+  treemap_year: 2016
+  # Exclude pixels with any Hansen GFC loss from 2001 through max(treemap_year,
+  # reference year), so a sample was forest at the reference image date (D-FS-3).
+  exclude_hansen_loss: true
+  hansen_asset: "UMD/hansen/global_forest_change_2025_v1_13"
+
+# ─────────────────────────────────────────────────────────────────────────────────────
+# Exports. dest=local exports to this EE asset folder, then `geepipe fetch` downloads the
+# result to data/runs/<run>/ (and uploads to R2 with --r2).
+# ─────────────────────────────────────────────────────────────────────────────────────
+export:
+  asset_root: "projects/perseus-gee/assets/geepipe"

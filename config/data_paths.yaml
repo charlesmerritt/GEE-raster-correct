@@ -1,0 +1,48 @@
+# Data paths and the Cloudflare R2 mirror.
+#
+# The R2 block below is copied from artemis-model/config/data_paths.yaml so that both
+# repositories resolve data the same way against the same bucket:
+#
+#     /mnt/d/<path>        ==   r2:artemis-r2/data/<path>
+#     <repo>/data/<path>   ==   r2:artemis-r2/data/<repo_data_prefix>/<path>
+#
+# rclone reads its credentials from the RCLONE_CONFIG_R2_* environment variables
+# (type, provider, endpoint, access key, secret) — exported, or kept in the gitignored
+# .env at the repo root, which geepipe/data_access.py loads — or from an `[r2]` section
+# in ~/.config/rclone/rclone.conf (how this workstation is configured). No credentials
+# belong in this file. Quick checks:
+#
+#     rclone lsf --max-depth 1 r2:artemis-r2/data/
+#     rclone size  r2:artemis-r2/data/TreeMap-2022/Data
+#
+# The token is scoped to the bucket, so a bare `rclone lsd r2:` returns 403 — always
+# name `artemis-r2`.
+
+drive: "/mnt/d"
+
+r2:
+  remote:       "r2"            # rclone remote, configured from RCLONE_CONFIG_R2_* or rclone.conf
+  bucket:       "artemis-r2"
+  prefix:       "data"
+  endpoint_env: "RCLONE_CONFIG_R2_ENDPOINT"   # account-scoped URL; read from the env, not Git
+
+  # This repo's gitignored data/ tree is mirrored under its own prefix so it cannot
+  # collide with artemis-model's `Artemis_data/`.
+  repo_data_prefix: "gee_raster_correct_data"
+
+  renames:
+    LF2022_EVT_CONUS: "landfire/LF2022_EVT_CONUS"
+    LF2022_VCC_CONUS: "landfire/LF2022_VCC_CONUS"
+
+raw:
+  # USGS WRS-2 descending-node footprints (replaces users/sobata5632/WRS2_descending).
+  # Source: https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/files/WRS2_descending_0.zip
+  # sha256 of the zip, downloaded 2026-09-14:
+  #   9e6467f7709999683a41a71f9b0e388b6b84a5f59732ca797c5266c72eb9ce76
+  wrs2:
+    url:    "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/files/WRS2_descending_0.zip"
+    sha256: "9e6467f7709999683a41a71f9b0e388b6b84a5f59732ca797c5266c72eb9ce76"
+    shp:    "data/raw/wrs2/WRS2_descending.shp"
+
+  treemap_2022:
+    tif: "/mnt/d/TreeMap-2022/Data/TreeMap2022_CONUS.tif"

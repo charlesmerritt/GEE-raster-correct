@@ -1,0 +1,959 @@
+{
+  "description": "This dataset contains atmospherically corrected\nsurface reflectance and land surface temperature derived from the data\nproduced by the Landsat 8 OLI/TIRS sensors.\nThese images contain 5 visible and near-infrared (VNIR) bands and\n2 short-wave infrared (SWIR) bands processed to orthorectified surface\nreflectance, and one thermal infrared (TIR) band processed to orthorectified\nsurface temperature. They also contain intermediate bands used in\ncalculation of the ST products, as well as QA bands.\n\nLandsat 8 SR products are created with the Land Surface Reflectance Code\n(LaSRC). All Collection 2 ST products are created with a single-channel\nalgorithm jointly created by the Rochester Institute of Technology (RIT) and\nNational Aeronautics and Space Administration (NASA)\nJet Propulsion Laboratory (JPL).\n\nStrips of collected data are packaged into overlapping \\\"scenes\\\" covering approximately\n170km x 183km using a [standardized reference grid](https://landsat.gsfc.nasa.gov/about/worldwide-reference-system).\n\nSome assets have only SR data, in which case ST bands are present but empty.\nFor assets with both ST and SR bands, 'PROCESSING_LEVEL' is set to 'L2SP'.\nFor assets with only SR bands, 'PROCESSING_LEVEL' is set to 'L2SR'.\n\n[Additional documentation and usage examples.](/earth-engine/guides/landsat)\n\nLandsat Collection 2 files are publicly available in a [Google Cloud Storage\nbucket](https://console.cloud.google.com/storage/browser/gee-public-data-landsat)\non requester-pays basis. The files are indexed in a regularly updated\nBigQuery table for ease of analysis:\n[earth-engine-public-data.geo_index.landsat_c2_index](https://console.cloud.google.com/bigquery?project=earth-engine-public-data&earth-engine-public-data!2sgeo_index=&inv=1&invt=Ab4V5A&ws=!1m5!1m4!4m3!1searth-engine-public-data!2sgeo_index!3slandsat_c2_index).\n\nData provider notes:\n\n* Data products must contain both optical and thermal data to be\n  successfully processed to surface temperature, as ASTER NDVI is\n  required to temporally adjust the ASTER GED product to the target Landsat\n  scene. Therefore, night time acquisitions cannot be processed to\n  surface temperature.\n\n* A known error exists in the surface temperature retrievals relative\n  to clouds and possibly cloud shadows. The characterization of these\n  issues has been documented by\n  [Cook et al., (2014)](https://doi.org/10.3390/rs61111244).\n\n* ASTER GED contains areas of missing mean emissivity data required for\n  successful ST product generation. If there is missing ASTER GED\n  information, there will be missing ST data in those areas.\n\n* The ASTER GED dataset is created from all clear-sky pixels of ASTER scenes\n  acquired from 2000 through 2008. While this dataset has a global spatial\n  extent, there are areas missing mean emissivity information due to\n  persistent cloud contamination in the ASTER measurements.\n\n* The USGS further screens unphysical values (emissivity < 0.6) in ASTER\n  GED to remove any emissivity underestimation due to undetected clouds. For\n  any given pixel with no ASTER GED input or unphysical emissivity value,\n  the resulting Landsat ST products have missing pixels. The missing Landsat\n  ST pixels will be consistent through time (1982-present) given the static\n  nature of ASTER GED mean climatology data. For more information refer to\n  [landsat-collection-2-surface-temperature-data-gaps-due-missing](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged)\n",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2013-03-18T15:58:14Z",
+          "2026-09-06T08:49:59.951000Z"
+        ]
+      ]
+    }
+  },
+  "gee:categories": [
+    "satellite-imagery"
+  ],
+  "gee:interval": {
+    "interval": 16,
+    "type": "revisit_interval",
+    "unit": "day"
+  },
+  "gee:terms_of_use": "Landsat datasets are federally created data\nand therefore reside in the public domain and may be used, transferred, or reproduced without copyright restriction.\n\nAcknowledgement or credit of the USGS as data source should be provided\nby including a line of text citation such as the example shown below.\n\n(Product, Image, Photograph, or Dataset Name) courtesy of\nthe U.S. Geological Survey\n\nExample: Landsat-7 image courtesy of the U.S. Geological Survey\n\nSee the\n[USGS Visual Identity System Guidance](https://www.usgs.gov/information-policies-and-instructions/usgs-visual-identity-system)\nfor further details on proper citation and acknowledgement of USGS products.\n",
+  "gee:type": "image_collection",
+  "id": "LANDSAT/LC08/C02/T1_L2",
+  "keywords": [
+    "cfmask",
+    "cloud",
+    "fmask",
+    "global",
+    "l8sr",
+    "landsat",
+    "lasrc",
+    "lc08",
+    "lst",
+    "reflectance",
+    "satellite-imagery",
+    "sr",
+    "usgs"
+  ],
+  "license": "proprietary",
+  "links": [
+    {
+      "href": "https://storage.googleapis.com/earthengine-stac/catalog/LANDSAT/LANDSAT_LC08_C02_T1_L2.json",
+      "rel": "self",
+      "type": "application/json"
+    },
+    {
+      "href": "https://storage.googleapis.com/earthengine-stac/catalog/LANDSAT/catalog.json",
+      "rel": "parent",
+      "type": "application/json"
+    },
+    {
+      "href": "https://storage.googleapis.com/earthengine-stac/catalog/catalog.json",
+      "rel": "root",
+      "type": "application/json"
+    },
+    {
+      "code": "JavaScript",
+      "href": "https://code.earthengine.google.com/?scriptPath=Examples:Datasets/LANDSAT/LANDSAT_LC08_C02_T1_L2",
+      "rel": "related",
+      "title": "Run the example for LANDSAT/LC08/C02/T1_L2 in the Earth Engine Code Editor",
+      "type": "text/html"
+    },
+    {
+      "href": "https://developers.google.com/earth-engine/datasets/images/LANDSAT/LANDSAT_LC08_C02_T1_L2_sample.png",
+      "rel": "preview",
+      "type": "image/png"
+    },
+    {
+      "href": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2#terms-of-use",
+      "rel": "license",
+      "type": "text/html"
+    },
+    {
+      "href": "https://www.usgs.gov/centers/eros/data-citation",
+      "rel": "license",
+      "type": "text/html"
+    }
+  ],
+  "providers": [
+    {
+      "name": "USGS",
+      "roles": [
+        "licensor",
+        "producer"
+      ],
+      "url": "https://www.usgs.gov/core-science-systems/nli/landsat/landsat-collection-2-level-2-science-products"
+    },
+    {
+      "name": "Google Earth Engine",
+      "roles": [
+        "host"
+      ],
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2"
+    }
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.0.0/schema.json"
+  ],
+  "stac_version": "1.0.0",
+  "summaries": {
+    "SR_B1": {
+      "gee:estimated_range": false,
+      "maximum": 65455,
+      "minimum": 1
+    },
+    "SR_B2": {
+      "gee:estimated_range": false,
+      "maximum": 65455,
+      "minimum": 1
+    },
+    "SR_B3": {
+      "gee:estimated_range": false,
+      "maximum": 65455,
+      "minimum": 1
+    },
+    "SR_B4": {
+      "gee:estimated_range": false,
+      "maximum": 65455,
+      "minimum": 1
+    },
+    "SR_B5": {
+      "gee:estimated_range": false,
+      "maximum": 65455,
+      "minimum": 1
+    },
+    "SR_B6": {
+      "gee:estimated_range": false,
+      "maximum": 65455,
+      "minimum": 1
+    },
+    "SR_B7": {
+      "gee:estimated_range": false,
+      "maximum": 65455,
+      "minimum": 1
+    },
+    "ST_ATRAN": {
+      "gee:estimated_range": false,
+      "maximum": 10000,
+      "minimum": 0
+    },
+    "ST_B10": {
+      "gee:estimated_range": false,
+      "maximum": 65535,
+      "minimum": 0
+    },
+    "ST_CDIST": {
+      "gee:estimated_range": false,
+      "maximum": 24000,
+      "minimum": 0
+    },
+    "ST_DRAD": {
+      "gee:estimated_range": false,
+      "maximum": 28000,
+      "minimum": 0
+    },
+    "ST_EMIS": {
+      "gee:estimated_range": false,
+      "maximum": 10000,
+      "minimum": 0
+    },
+    "ST_EMSD": {
+      "gee:estimated_range": false,
+      "maximum": 10000,
+      "minimum": 0
+    },
+    "ST_QA": {
+      "gee:estimated_range": false,
+      "maximum": 32767,
+      "minimum": 0
+    },
+    "ST_TRAD": {
+      "gee:estimated_range": false,
+      "maximum": 22000,
+      "minimum": 0
+    },
+    "ST_URAD": {
+      "gee:estimated_range": false,
+      "maximum": 28000,
+      "minimum": 0
+    },
+    "eo:bands": [
+      {
+        "center_wavelength": 0.443,
+        "description": "Band 1 (ultra blue, coastal aerosol) surface reflectance",
+        "gee:offset": -0.2,
+        "gee:scale": 2.75e-05,
+        "gee:wavelength": "0.435-0.451 &mu;m",
+        "name": "SR_B1",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "center_wavelength": 0.482,
+        "description": "Band 2 (blue) surface reflectance",
+        "gee:offset": -0.2,
+        "gee:scale": 2.75e-05,
+        "gee:wavelength": "0.452-0.512 &mu;m",
+        "name": "SR_B2",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "center_wavelength": 0.562,
+        "description": "Band 3 (green) surface reflectance",
+        "gee:offset": -0.2,
+        "gee:scale": 2.75e-05,
+        "gee:wavelength": "0.533-0.590 &mu;m",
+        "name": "SR_B3",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "center_wavelength": 0.655,
+        "description": "Band 4 (red) surface reflectance",
+        "gee:offset": -0.2,
+        "gee:scale": 2.75e-05,
+        "gee:wavelength": "0.636-0.673 &mu;m",
+        "name": "SR_B4",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "center_wavelength": 0.865,
+        "description": "Band 5 (near infrared) surface reflectance",
+        "gee:offset": -0.2,
+        "gee:scale": 2.75e-05,
+        "gee:wavelength": "0.851-0.879 &mu;m",
+        "name": "SR_B5",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "center_wavelength": 1.609,
+        "description": "Band 6 (shortwave infrared 1) surface reflectance",
+        "gee:offset": -0.2,
+        "gee:scale": 2.75e-05,
+        "gee:wavelength": "1.566-1.651 &mu;m",
+        "name": "SR_B6",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "center_wavelength": 2.201,
+        "description": "Band 7 (shortwave infrared 2) surface reflectance",
+        "gee:offset": -0.2,
+        "gee:scale": 2.75e-05,
+        "gee:wavelength": "2.107-2.294 &mu;m",
+        "name": "SR_B7",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Aerosol attributes",
+        "gee:bitmask": {
+          "bitmask_parts": [
+            {
+              "bit_count": 1,
+              "description": "Fill",
+              "first_bit": 0
+            },
+            {
+              "bit_count": 1,
+              "description": "Aerosol retrieval - valid",
+              "first_bit": 1
+            },
+            {
+              "bit_count": 1,
+              "description": "Water pixel",
+              "first_bit": 2
+            },
+            {
+              "bit_count": 1,
+              "description": "Unused",
+              "first_bit": 3
+            },
+            {
+              "bit_count": 1,
+              "description": "Unused",
+              "first_bit": 4
+            },
+            {
+              "bit_count": 1,
+              "description": "Interpolated Aerosol",
+              "first_bit": 5
+            },
+            {
+              "bit_count": 2,
+              "description": "Aerosol Level",
+              "first_bit": 6,
+              "values": [
+                {
+                  "description": "Climatology",
+                  "value": 0
+                },
+                {
+                  "description": "Low",
+                  "value": 1
+                },
+                {
+                  "description": "Medium",
+                  "value": 2
+                },
+                {
+                  "description": "High",
+                  "value": 3
+                }
+              ]
+            }
+          ],
+          "total_bit_count": 8
+        },
+        "name": "SR_QA_AEROSOL",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "center_wavelength": 10.895,
+        "description": "Band 10 surface temperature.\nIf 'PROCESSING_LEVEL' is set to 'L2SR', this band is fully masked out.",
+        "gee:offset": 149,
+        "gee:scale": 0.00341802,
+        "gee:units": "K",
+        "gee:wavelength": "10.60-11.19 &mu;m",
+        "name": "ST_B10",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Atmospheric Transmittance.\nIf 'PROCESSING_LEVEL' is set to 'L2SR', this band is fully masked out.",
+        "gee:scale": 0.0001,
+        "name": "ST_ATRAN",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Pixel distance to cloud.\nIf 'PROCESSING_LEVEL' is set to 'L2SR', this band is fully masked out.",
+        "gee:scale": 0.01,
+        "gee:units": "km",
+        "name": "ST_CDIST",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Downwelled Radiance.\nIf 'PROCESSING_LEVEL' is set to 'L2SR', this band is fully masked out.",
+        "gee:scale": 0.001,
+        "gee:units": "W/(m^2*sr*um)/ DN",
+        "name": "ST_DRAD",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Emissivity of Band 10 estimated from ASTER GED.\nIf 'PROCESSING_LEVEL' is set to 'L2SR', this band is fully masked out.\n",
+        "gee:scale": 0.0001,
+        "name": "ST_EMIS",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Emissivity standard deviation.\nIf 'PROCESSING_LEVEL' is set to 'L2SR', this band is fully masked out.",
+        "gee:scale": 0.0001,
+        "name": "ST_EMSD",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Uncertainty of the Surface Temperature band.\nIf 'PROCESSING_LEVEL' is set to 'L2SR', this band is fully masked out.\n",
+        "gee:scale": 0.01,
+        "gee:units": "K",
+        "name": "ST_QA",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Thermal band converted to radiance.\nIf 'PROCESSING_LEVEL' is set to 'L2SR', this band is fully masked out.\n",
+        "gee:scale": 0.001,
+        "gee:units": "W/(m^2*sr*um)/ DN",
+        "name": "ST_TRAD",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Upwelled Radiance. If 'PROCESSING_LEVEL' is set to 'L2SR', this band is fully masked out.",
+        "gee:scale": 0.001,
+        "gee:units": "W/(m^2*sr*um)/ DN",
+        "name": "ST_URAD",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Pixel quality attributes generated from the CFMASK algorithm.",
+        "gee:bitmask": {
+          "bitmask_parts": [
+            {
+              "bit_count": 1,
+              "description": "Fill",
+              "first_bit": 0
+            },
+            {
+              "bit_count": 1,
+              "description": "Dilated Cloud",
+              "first_bit": 1
+            },
+            {
+              "bit_count": 1,
+              "description": "Cirrus (high confidence)",
+              "first_bit": 2
+            },
+            {
+              "bit_count": 1,
+              "description": "Cloud",
+              "first_bit": 3
+            },
+            {
+              "bit_count": 1,
+              "description": "Cloud Shadow",
+              "first_bit": 4
+            },
+            {
+              "bit_count": 1,
+              "description": "Snow",
+              "first_bit": 5
+            },
+            {
+              "bit_count": 1,
+              "description": "Clear",
+              "first_bit": 6,
+              "values": [
+                {
+                  "description": "Cloud or Dilated Cloud bits are set",
+                  "value": 0
+                },
+                {
+                  "description": "Cloud and Dilated Cloud bits are not set",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "bit_count": 1,
+              "description": "Water",
+              "first_bit": 7
+            },
+            {
+              "bit_count": 2,
+              "description": "Cloud Confidence",
+              "first_bit": 8,
+              "values": [
+                {
+                  "description": "None",
+                  "value": 0
+                },
+                {
+                  "description": "Low",
+                  "value": 1
+                },
+                {
+                  "description": "Medium",
+                  "value": 2
+                },
+                {
+                  "description": "High",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "bit_count": 2,
+              "description": "Cloud Shadow Confidence",
+              "first_bit": 10,
+              "values": [
+                {
+                  "description": "None",
+                  "value": 0
+                },
+                {
+                  "description": "Low",
+                  "value": 1
+                },
+                {
+                  "description": "Medium",
+                  "value": 2
+                },
+                {
+                  "description": "High",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "bit_count": 2,
+              "description": "Snow/Ice Confidence",
+              "first_bit": 12,
+              "values": [
+                {
+                  "description": "None",
+                  "value": 0
+                },
+                {
+                  "description": "Low",
+                  "value": 1
+                },
+                {
+                  "description": "Medium",
+                  "value": 2
+                },
+                {
+                  "description": "High",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "bit_count": 2,
+              "description": "Cirrus Confidence",
+              "first_bit": 14,
+              "values": [
+                {
+                  "description": "None",
+                  "value": 0
+                },
+                {
+                  "description": "Low",
+                  "value": 1
+                },
+                {
+                  "description": "Medium",
+                  "value": 2
+                },
+                {
+                  "description": "High",
+                  "value": 3
+                }
+              ]
+            }
+          ],
+          "total_bit_count": 16
+        },
+        "name": "QA_PIXEL",
+        "gsd": [
+          30
+        ]
+      },
+      {
+        "description": "Radiometric saturation QA",
+        "gee:bitmask": {
+          "bitmask_parts": [
+            {
+              "bit_count": 1,
+              "description": "Band 1 data saturated",
+              "first_bit": 0
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 2 data saturated",
+              "first_bit": 1
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 3 data saturated",
+              "first_bit": 2
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 4 data saturated",
+              "first_bit": 3
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 5 data saturated",
+              "first_bit": 4
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 6 data saturated",
+              "first_bit": 5
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 7 data saturated",
+              "first_bit": 6
+            },
+            {
+              "bit_count": 1,
+              "description": "Unused",
+              "first_bit": 7
+            },
+            {
+              "bit_count": 1,
+              "description": "Band 9 data saturated",
+              "first_bit": 8
+            },
+            {
+              "bit_count": 1,
+              "description": "Unused",
+              "first_bit": 9
+            },
+            {
+              "bit_count": 1,
+              "description": "Unused",
+              "first_bit": 10
+            },
+            {
+              "bit_count": 1,
+              "description": "Terrain occlusion",
+              "first_bit": 11
+            }
+          ],
+          "total_bit_count": 12
+        },
+        "name": "QA_RADSAT",
+        "gsd": [
+          30
+        ]
+      }
+    ],
+    "gee:schema": [
+      {
+        "description": "Name and version of the surface reflectance algorithm.",
+        "name": "ALGORITHM_SOURCE_SURFACE_REFLECTANCE",
+        "type": "STRING"
+      },
+      {
+        "description": "Name and version of the surface temperature algorithm.",
+        "name": "ALGORITHM_SOURCE_SURFACE_TEMPERATURE",
+        "type": "STRING"
+      },
+      {
+        "description": "Percentage cloud cover (0-100), -1 = not calculated.",
+        "name": "CLOUD_COVER",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Percentage cloud cover over land (0-100), -1 = not calculated.",
+        "name": "CLOUD_COVER_LAND",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Scene collection category, \"T1\" or \"T2\".",
+        "name": "COLLECTION_CATEGORY",
+        "type": "STRING"
+      },
+      {
+        "description": "Air temperature data source.",
+        "name": "DATA_SOURCE_AIR_TEMPERATURE",
+        "type": "STRING"
+      },
+      {
+        "description": "Elevation data source.",
+        "name": "DATA_SOURCE_ELEVATION",
+        "type": "STRING"
+      },
+      {
+        "description": "Ozone data source.",
+        "name": "DATA_SOURCE_OZONE",
+        "type": "STRING"
+      },
+      {
+        "description": "Pressure data source.",
+        "name": "DATA_SOURCE_PRESSURE",
+        "type": "STRING"
+      },
+      {
+        "description": "Reanalysis data source.",
+        "name": "DATA_SOURCE_REANALYSIS",
+        "type": "STRING"
+      },
+      {
+        "description": "TIRS stray light correction data source.",
+        "name": "DATA_SOURCE_TIRS_STRAY_LIGHT_CORRECTION",
+        "type": "STRING"
+      },
+      {
+        "description": "Water vapor data source.",
+        "name": "DATA_SOURCE_WATER_VAPOR",
+        "type": "STRING"
+      },
+      {
+        "description": "Timestamp of the date when the product was generated.",
+        "name": "DATE_PRODUCT_GENERATED",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Earth-Sun distance (AU).",
+        "name": "EARTH_SUN_DISTANCE",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Identifier to inform the user of the orbital ephemeris type used:\n\"DEFINITIVE\" or \"PREDICTIVE\". If the field is not present, the user should\nassume \"PREDICTIVE\".\n",
+        "name": "EPHEMERIS_TYPE",
+        "type": "STRING"
+      },
+      {
+        "description": "Combined RMSE (Root Mean Square Error) of the geometric\nresiduals (meters) in both across-track and along-track\ndirections. This parameter is only present if the L1_PROCESSING_LEVEL\nis L1TP.\n",
+        "name": "GEOMETRIC_RMSE_MODEL",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "RMSE (Root Mean Square Error) of the geometric residuals (meters)\nmeasured on the GCPs (Ground Control Points) used in geometric\nprecision correction in the across-track direction. This parameter is\nonly present if the L1_PROCESSING_LEVEL is L1TP.\n",
+        "name": "GEOMETRIC_RMSE_MODEL_X",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "RMSE (Root Mean Square Error) of the geometric residuals (meters)\nmeasured on the GCPs (Ground Control Points) used in geometric\nprecision correction in the along-track direction. This parameter is\nonly present if the L1_PROCESSING_LEVEL is L1TP.\n",
+        "name": "GEOMETRIC_RMSE_MODEL_Y",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "RMSE of the geometric residuals (meters) measured on the\nterrain-corrected product independently using GLS2000. This parameter\nis only present if the L1_PROCESSING_LEVEL is L1TP.\n",
+        "name": "GEOMETRIC_RMSE_VERIFY",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Number of GCPs used in the precision correction process.\nThis parameter is only present if the L1_PROCESSING_LEVEL is L1TP.\n",
+        "name": "GROUND_CONTROL_POINTS_MODEL",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Number of GCPs (Ground Control Points) used in the verification\nof the terrain corrected product.",
+        "name": "GROUND_CONTROL_POINTS_VERIFY",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "GCP dataset version used in the precision correction process. This\nparameter is only present if the L1_PROCESSING_LEVEL is L1TP.\n",
+        "name": "GROUND_CONTROL_POINTS_VERSION",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Image quality of the OLI bands.\n1 = worst, 9 = best, 0 = quality not calculated.\nFor Landsat 8, this parameter is adjusted downward for\nscenes collected using the lower 12 bits from the OLI sensor\n(TRUNCATION_OLI = \"LOWER\").\n",
+        "name": "IMAGE_QUALITY_OLI",
+        "type": "INT"
+      },
+      {
+        "description": "Image quality of the TIRS bands.\n1 = worst, 9 = best, 0 = quality not calculated.\nIt is also adjusted downward for scenes processed with\n\"SWITCHED\" for the TIRS_SSM_POSITION_STATUS value.\n",
+        "name": "IMAGE_QUALITY_TIRS",
+        "type": "INT"
+      },
+      {
+        "description": "Product generation date for the corresponding L1 product.",
+        "name": "L1_DATE_PRODUCT_GENERATED",
+        "type": "STRING"
+      },
+      {
+        "description": "Landsat Product Identifier for the corresponding L1 product.",
+        "name": "L1_LANDSAT_PRODUCT_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "Processing Level for the corresponding L1 product.",
+        "name": "L1_PROCESSING_LEVEL",
+        "type": "STRING"
+      },
+      {
+        "description": "Processing software version for the corresponding L1 product.",
+        "name": "L1_PROCESSING_SOFTWARE_VERSION",
+        "type": "STRING"
+      },
+      {
+        "description": "Landsat Product Identifier",
+        "name": "LANDSAT_PRODUCT_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "Short Landsat Scene Identifier",
+        "name": "LANDSAT_SCENE_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "\"L2SP\" when both SR and LST bands are present, or \"L2SR\" when only\nSR bands are present.",
+        "name": "PROCESSING_LEVEL",
+        "type": "STRING"
+      },
+      {
+        "description": "The processing software version that created the product.",
+        "name": "PROCESSING_SOFTWARE_VERSION",
+        "type": "STRING"
+      },
+      {
+        "description": "The amount of spacecraft roll angle at the scene center. The roll value is\ngiven in the Yaw Steering Frame (YSF) reference, whose x-axis is\naligned with the instantaneous ground track velocity vector. Rolls about\nthis x-axis go by the right-hand rule: a positive roll results in the\ninstruments pointing to the left of the ground track, while a negative\nroll results in the instrument pointing to the right.\n",
+        "name": "ROLL_ANGLE",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Time of the observations as in ISO 8601 string.",
+        "name": "SCENE_CENTER_TIME",
+        "type": "STRING"
+      },
+      {
+        "description": "Name of the sensor.",
+        "name": "SENSOR_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "Name of the spacecraft.",
+        "name": "SPACECRAFT_ID",
+        "type": "STRING"
+      },
+      {
+        "description": "Sun azimuth angle in degrees for the image center location at the\nimage center acquisition time. A positive value indicates angles to the\neast or clockwise from the north. A negative value indicates angles to\nthe west or counterclockwise from the north.\n",
+        "name": "SUN_AZIMUTH",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Sun elevation angle in degrees for the image center location at the\nimage center acquisition time. A positive value indicates a daytime\nscene. A negative value indicates a nighttime scene.\nNote: For reflectance calculation, the sun zenith angle is needed,\nwhich is 90 - sun elevation angle.\n",
+        "name": "SUN_ELEVATION",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Nearest WRS-2 path to the Line-ofSight (LOS) scene center of the image.",
+        "name": "TARGET_WRS_PATH",
+        "type": "INT"
+      },
+      {
+        "description": "Nearest WRS-2 row to the LOS scene center of the image. Rows 880-889\nare reserved for the north pole and 990-999 are reserved for the south\npole, where WRS-2 is not defined.\n",
+        "name": "TARGET_WRS_ROW",
+        "type": "INT"
+      },
+      {
+        "description": "Maximum achievable temperature value for Band 10.",
+        "name": "TEMPERATURE_MAXIMUM_BAND_ST_B10",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Minimum achievable temperature value for Band 10.",
+        "name": "TEMPERATURE_MINIMUM_BAND_ST_B10",
+        "type": "DOUBLE"
+      },
+      {
+        "description": "Indicates how the Landsat 8 TIRS Scene Select Mirror (SSM) position\nwas determined.\n\n* \"FINAL\" indicates final estimated encoder values generated after\nthe switch event.\n\n* \"ACTUAL\" indicates actual encoder values.\n",
+        "name": "TIRS_SSM_MODEL",
+        "type": "STRING"
+      },
+      {
+        "description": "* \"NOMINAL\" indicates the SSM was functioning normally for this scene.\n\n* \"SWITCHED\" indicates the SSM switched operating modes in the scene and\nmay have TIRS image quality issues, which directly impact the\nIMAGE_QUALITY_TIRS value.\n\n* \"ESTIMATED\" indicates the SSM position was estimated, which may not be\nas accurate as the \"NOMINAL\" status.\n",
+        "name": "TIRS_SSM_POSITION_STATUS",
+        "type": "STRING"
+      },
+      {
+        "description": "* \"LOWER\" indicates that the lower 12 bits were used.\n\n* \"UPPER\" indicates the upper 12 bits were used.\n\nThe normal truncation mode is \"UPPER\".\n",
+        "name": "TRUNCATION_OLI",
+        "type": "STRING"
+      },
+      {
+        "description": "WRS path number of scene.",
+        "name": "WRS_PATH",
+        "type": "INT"
+      },
+      {
+        "description": "WRS row number of scene.",
+        "name": "WRS_ROW",
+        "type": "INT"
+      }
+    ],
+    "gee:visualizations": [
+      {
+        "display_name": "True Color (432)",
+        "image_visualization": {
+          "band_vis": {
+            "bands": [
+              "SR_B4",
+              "SR_B3",
+              "SR_B2"
+            ],
+            "max": [
+              30000
+            ],
+            "min": [
+              0
+            ]
+          }
+        },
+        "lookat": {
+          "lat": 46.529,
+          "lon": 6.746,
+          "zoom": 6
+        }
+      },
+      {
+        "display_name": "Near Infrared (543)",
+        "image_visualization": {
+          "band_vis": {
+            "bands": [
+              "SR_B5",
+              "SR_B4",
+              "SR_B3"
+            ],
+            "max": [
+              30000
+            ],
+            "min": [
+              0
+            ]
+          }
+        },
+        "lookat": {
+          "lat": 46.529,
+          "lon": 6.746,
+          "zoom": 6
+        }
+      },
+      {
+        "display_name": "Shortwave Infrared (753)",
+        "image_visualization": {
+          "band_vis": {
+            "bands": [
+              "SR_B7",
+              "SR_B5",
+              "SR_B3"
+            ],
+            "max": [
+              30000
+            ],
+            "min": [
+              0
+            ]
+          }
+        },
+        "lookat": {
+          "lat": 46.529,
+          "lon": 6.746,
+          "zoom": 6
+        }
+      }
+    ],
+    "gsd": [
+      30
+    ]
+  },
+  "title": "USGS Landsat 8 Level 2, Collection 2, Tier 1",
+  "type": "Collection",
+  "version": "C02",
+  "gee:status": "ready"
+}

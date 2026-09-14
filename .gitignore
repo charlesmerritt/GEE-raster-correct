@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Data pulled from USGS / R2 / Earth Engine exports
+data/
+
+# Local secrets (R2 credentials)
+.env
