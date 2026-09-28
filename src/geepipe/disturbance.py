@@ -16,7 +16,7 @@ from datetime import date
 import ee
 
 from geepipe import forest_samples, ifz, movavg, wrs2
-from geepipe.config import pipeline_config
+from geepipe.config import overlay_path, pipeline_config
 from geepipe.export import export_image, export_table, write_manifest
 from geepipe.harmonic import add_variables
 
@@ -93,7 +93,8 @@ def detect(merged: ee.ImageCollection, output_start: str, output_end: str, cfg: 
 
 
 def run(path: int, row: int, dest: str = "local", start: bool = False, bucket: str | None = None,
-        asset_root: str | None = None, crs: str | None = None, accuracy_points=None, overwrite: bool = False) -> dict:
+        asset_root: str | None = None, crs: str | None = None, crs_transform: list[float] | None = None,
+        accuracy_points=None, overwrite: bool = False) -> dict:
     cfg = pipeline_config()["disturbance"]
     built = build(path, row, accuracy_points)
     suffix = f"-p{path}-r{row}-MovAvgRange{cfg['avg_range']}-mif{cfg['mif_par']}-tol{cfg['tol_par']}"
@@ -116,16 +117,18 @@ def run(path: int, row: int, dest: str = "local", start: bool = False, bucket: s
     # Original description hardcodes "1987-2016" for histDist; the real years are used (D-EX-2).
     opts = {"bucket": bucket, "asset_root": asset_root, "start": start, "overwrite": overwrite}
     exports = [
-        export_image(built["distyear"], f"lastDist-{built['ods']}-{built['ode']}{suffix}", built["region"], scale, dest, crs=crs, **opts),
-        export_image(built["hist"], f"histDist-{built['ods']}-{built['ode']}{suffix}", built["region"], scale, dest, crs=crs, **opts),
+        export_image(built["distyear"], f"lastDist-{built['ods']}-{built['ode']}{suffix}", built["region"], scale, dest, crs=crs, crs_transform=crs_transform, **opts),
+        export_image(built["hist"], f"histDist-{built['ods']}-{built['ode']}{suffix}", built["region"], scale, dest, crs=crs, crs_transform=crs_transform, **opts),
     ]
     if built["sampled"] is not None:
         exports.append(export_table(built["sampled"], f"SampledAccAssPoints-{built['ods']}-{built['ode']}{suffix}", dest, **opts))
 
-    name = f"disturbance{suffix}"
+    # Pre-overlay runs were named without years; overlay runs carry them so windows don't collide.
+    name = f"disturbance-{built['ods']}-{built['ode']}{suffix}" if overlay_path() else f"disturbance{suffix}"
     manifest = write_manifest(name, {
         "pipeline": "disturbance (DisturbanceDetectionAlgorithm, IFZ/movavg reconstructed)",
-        "params": {"path": path, "row": row, "dest": dest, "crs": crs, **cfg,
+        "config_overlay": str(overlay_path()) if overlay_path() else None,
+        "params": {"path": path, "row": row, "dest": dest, "crs": crs, "crs_transform": crs_transform, **cfg,
                    "forest_samples": pipeline_config()["forest_samples"]},
         "scene_count": len(scenes),
         "scenes": scenes,

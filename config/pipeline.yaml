@@ -113,5 +113,11 @@ forest_samples:
 # Exports. dest=local exports to this EE asset folder, then `geepipe fetch` downloads the
 # result to data/runs/<run>/ (and uploads to R2 with --r2).
 # ─────────────────────────────────────────────────────────────────────────────────────
+# TreeMap 2022 (RDS-2025-0032) grid, read from TreeMap2022_CONUS.tif. Used by --snap-treemap so
+# outputs overlay TreeMap and artemis-model rasters pixel-for-pixel; scale= would land 15 m off (D-EX-3).
+snap_grid:
+  crs: "EPSG:5070"
+  crs_transform: [30, 0, -2361585, 0, -30, 3177435]
+
 export:
   asset_root: "projects/perseus-gee/assets/geepipe"

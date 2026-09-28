@@ -27,6 +27,9 @@ def _dest_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--bucket", help="GCS bucket for --dest gcs")
     p.add_argument("--asset-root", help="EE asset folder for --dest asset")
     p.add_argument("--crs", help="export CRS; omitted = Earth Engine default, as in the original (D-EX-1)")
+    p.add_argument("--snap-treemap", action="store_true",
+                   help="export on the TreeMap 2022 grid: EPSG:5070 + its exact crsTransform (D-EX-3)")
+    p.add_argument("--config-overlay", type=Path, help="YAML deep-merged over config/pipeline.yaml for this run")
     p.add_argument("--start", action="store_true", help="submit the export tasks")
     p.add_argument("--overwrite", action="store_true", help="replace existing export assets")
     p.add_argument("--project", help="EE Cloud project (default: EE_PROJECT or config)")
@@ -86,9 +89,15 @@ def main(argv=None) -> None:
             print(data_access.upload(f))
         return
 
+    if getattr(args, "config_overlay", None):
+        import os
+        os.environ["GEEPIPE_OVERLAY"] = str(args.config_overlay.resolve())
     from geepipe.config import init_ee, pipeline_config
     init_ee(args.project)
     cfg = pipeline_config()
+    crs_transform = None
+    if getattr(args, "snap_treemap", False):
+        args.crs, crs_transform = cfg["snap_grid"]["crs"], cfg["snap_grid"]["crs_transform"]
 
     if args.cmd == "harmonic":
         from geepipe import custom_export
@@ -110,7 +119,8 @@ def main(argv=None) -> None:
         points = ee.FeatureCollection(json.loads(args.accuracy_points.read_text())) if args.accuracy_points else None
         result = disturbance.run(
             args.path or dc["path"], args.row or dc["row"], dest=args.dest, start=args.start, bucket=args.bucket,
-            asset_root=args.asset_root, crs=args.crs, accuracy_points=points, overwrite=args.overwrite,
+            asset_root=args.asset_root, crs=args.crs, crs_transform=crs_transform, accuracy_points=points,
+            overwrite=args.overwrite,
         )
     else:
         from geepipe import forest_samples, wrs2

@@ -43,17 +43,24 @@ def _prepare_asset(asset_id: str, start: bool, overwrite: bool) -> None:
 
 def export_image(image, description: str, region, scale: int, dest: str, folder: str | None = None,
                  bucket: str | None = None, asset_root: str | None = None, crs: str | None = None,
-                 start: bool = False, overwrite: bool = False) -> dict:
+                 crs_transform: list[float] | None = None, start: bool = False, overwrite: bool = False) -> dict:
     """Build (and with ``start`` submit) an image export; returns a manifest record.
 
     ``crs`` defaults to None, as in the original: Earth Engine then exports composites in
-    EPSG:4326 at ``scale`` metres (D-EX-1).
+    EPSG:4326 at ``scale`` metres (D-EX-1). ``crs_transform`` replaces ``scale`` with an exact
+    affine, e.g. the TreeMap 2022 snap grid (D-EX-3).
     """
     description = description[:100]
-    common = {"image": image, "description": description, "region": region, "scale": scale}
+    common = {"image": image, "description": description, "region": region}
+    if crs_transform:
+        if not crs:
+            raise ValueError("crs_transform requires crs")
+        common["crsTransform"] = list(crs_transform)
+    else:
+        common["scale"] = scale
     if crs:
         common["crs"] = crs
-    record = {"kind": "image", "dest": dest, "description": description}
+    record = {"kind": "image", "dest": dest, "description": description, "crs": crs, "crs_transform": crs_transform}
     if dest == "drive":
         task = ee.batch.Export.image.toDrive(folder=folder, fileFormat="GeoTIFF", **common)
         record["folder"] = folder

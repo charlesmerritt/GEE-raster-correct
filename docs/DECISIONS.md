@@ -118,6 +118,11 @@ dropped. For the `short` period (2014–2016) Landsat 5 contributes nothing (its
 **D-EX-1 — Export CRS (Preserved).** The originals set no `crs`, so Earth Engine writes
 composites in EPSG:4326 at 30 m. `--crs` can override (e.g. `EPSG:5070` to match artemis).
 
+**D-EX-3 — TreeMap snap grid (Addition).** `--snap-treemap` exports with `crs=EPSG:5070` and
+`crsTransform=[30,0,-2361585,0,-30,3177435]`, TreeMap 2022's exact affine, instead of `scale`.
+TreeMap's origin is half a pixel off the round 30 m grid, so `crs` + `scale` alone would land
+15 m off. Needed for any pixel overlay with TreeMap or artemis-model rasters.
+
 **D-EX-2 — Export names (Preserved, one fix).** Names follow the originals, except
 `histDist` used a hardcoded `1987-2016`; the actual output years are used instead. Drive is
 the default destination; `--dest gcs|asset` are additions.
@@ -219,6 +224,13 @@ its reference date. Toggle with `exclude_hansen_loss`. Asset `UMD/hansen/global_
 **D-FS-5 — Cached for repeatability.** Each draw is saved as GeoJSON under
 `data/runs/forest_samples/` and reused as-is, so reruns use identical points even if TreeMap
 or Hansen assets are revised. Delete the file to redraw.
+
+**D-DD-5 — Config overlays for extended windows (Addition).** `--config-overlay <yaml>` is
+deep-merged over `config/pipeline.yaml` for one run and recorded in its manifest; run
+folders then carry the output years. `config/overlays/p17r39-2010-2023.yaml` extends the
+original 2004–2018 window to 2007–2025 over p17r39 to date the cuts behind TreeMap 2022
+holes. It only lengthens Landsat 8's date range (original cloud filter kept); Landsat 9 is
+not added.
 
 ## Implementation notes found while running on Earth Engine
 

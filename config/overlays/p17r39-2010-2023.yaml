@@ -1,0 +1,26 @@
+# Run-specific deviations (D-DD-5), deep-merged over config/pipeline.yaml by
+# `geepipe disturbance --config-overlay`. Purpose: date the cuts behind TreeMap 2022's
+# holes, which the original 2004-2018 window cannot reach (its outputs stop at 2016).
+#
+# Window arithmetic in disturbance.build: outputs run start+3y .. end-2y, so
+# 2007-01-01 .. 2025-12-31 yields disturbance years 2010-2023. A detection needs 3 years
+# of forward imagery, so 2023 (and to a lesser degree 2022) is under-detected at the edge
+# of the record; the TreeMap comparison only relies on years through 2022.
+#
+# Landsat 8 carries the whole record after Landsat 7's 2019 cutoff, so two things change for
+# it: its date range is lengthened, and its scene-level cloud filter goes from the original's
+# 0.5% to 99%, the value the original itself uses for L5 and L7. At 0.5% only 28 L8 scenes
+# exist for p17r39 (2-4 per year after 2019), which cannot support a 3-year moving average;
+# at 99% there are 256 (~20/year), matching the L5/L7-era density. Clouds are still removed
+# per pixel by the QA mask (geepipe.qa), which is how the original handles L5/L7.
+# Landsat 9 is not added (it is not in the original's sensor set), and every IFZ,
+# moving-average and decision parameter is untouched.
+disturbance:
+  path: 17
+  row: 39
+  start: "2007-01-01"
+  end: "2025-12-31"
+  dist_filter: ["1984-06-01", "2025-12-31"]
+  sensors:
+    L8: {start: "2013-05-01", end: "2025-12-31", cloud_cover_lt: 99,
+         sample_start: "2014-04-01", sample_end: "2014-08-31", sample_cloud_cover_lt: 1}
