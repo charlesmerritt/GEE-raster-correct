@@ -107,6 +107,12 @@ def run(path: int, row: int, dest: str = "local", start: bool = False, bucket: s
     for sensor, s in stats.items():
         if s is not None and any(val is None for val in s.values()):
             raise RuntimeError(f"{sensor}: forest statistics incomplete (no clear reference scene or no unmasked samples): {s}")
+    floor = cfg["ifz"].get("min_reference_samples", 0)
+    for sensor, s in stats.items():
+        counts = [v for k, v in (s or {}).items() if k.endswith("_count")]
+        if s is not None and counts and min(counts) < floor:
+            raise RuntimeError(f"{sensor}: only {min(counts)} forest samples unmasked on reference image "
+                               f"{s.get('reference_image')}; need {floor} (D-IFZ-7)")
     # Same timestamps as built["disturbance"] (movavg and the rule keep one image per scene),
     # read from the IFZ series so the moving-average graph is not evaluated for metadata.
     years_with_scenes = (

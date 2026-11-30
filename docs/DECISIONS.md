@@ -155,6 +155,26 @@ scene and its own point set (as `idf8`).
 **D-IFZ-6 — `IFZ < 30` mask and time variables (Preserved).** From the driver:
 `rename('IFZ').updateMask(IFZ.lt(30))`, then `addVariables` with epoch 1984-01-01.
 
+**D-IFZ-7 — Reference image without a clear scene (Addition, overlay).** The 1 % scene cloud
+limit on the reference window only holds in p17r39 among Florida's scenes; elsewhere no
+April-August image (and in several scenes no image that year) is under 1 %. Widening the
+window would mix leaf-off imagery into a leaf-on calibration, so the Florida overlay keeps
+each sensor's window and lifts the scene limit (`sample_cloud_cover_lt: 100`): the reference
+is the least-cloudy image in the window that keeps at least `ifz.min_reference_samples`
+unmasked forest points (D-IFZ-3's order, filtered), and the per-pixel QA mask removes
+clouded points from the statistics. Scene `CLOUD_COVER` counts ocean and land alike, so the
+least-cloudy image can still lose most forest points. `forest_stats` reports `<band>_count`;
+a run with no eligible image fails. A scene whose least-cloudy image clears the floor picks
+it as before, so p17r39 is unchanged (its L7 reference keeps 800: SLC-off gaps).
+
+**D-IFZ-8 — Same months, nearest year (Addition, overlay).** Where no image in the sample
+window keeps the floor of forest points (Florida: p15r42 L7, p20r39 L8, best 497 and 469),
+the window moves by whole years, same months, in the order +1, -1, +2, -2, and the
+least-cloudy eligible image there is the reference. Lowering the floor to admit them would
+be tuning it to pass; moving the year keeps the leaf-on season. The window used is recorded
+as `reference_window` in the manifest's forest statistics. Forest samples stay drawn for the
+original reference year (their Hansen loss exclusion runs through 2016, past both shifts).
+
 ## Moving averages — reconstructed
 
 Poster rule for scene *i*: disturbed between *i−1* and *i* if (1) BMA < 3, (2) FMA > 3,
